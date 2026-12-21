@@ -1,0 +1,128 @@
+<!doctype html>
+<html lang="en" dir="ltr" data-theme="dark">
+  <head>
+    <meta http-equiv="Content-Security-Policy" content="default-src &#39;none&#39;; script-src &#39;self&#39;; style-src &#39;self&#39;; img-src &#39;self&#39; data:; font-src data:; connect-src &#39;none&#39;; form-action &#39;none&#39;; base-uri &#39;none&#39;; object-src &#39;none&#39;; frame-src &#39;none&#39;; worker-src &#39;none&#39;">
+
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="referrer" content="no-referrer">
+    <meta http-equiv="x-dns-prefetch-control" content="off">
+    <meta name="color-scheme" content="dark light">
+    <title>JobGuard · DuckGuard Security</title>
+    <link rel="icon" type="image/png" href="./duck.png">
+    <script type="module" crossorigin src="./assets/index-Bims6zBD.js"></script>
+    <link rel="stylesheet" crossorigin href="./assets/index-Bv8FiXWT.css">
+  </head>
+  <body>
+    <header class="topbar">
+      <div class="topbar-inner">
+        <div class="brand" dir="ltr">
+          <img src="./duck.png" alt="" width="314" height="258">
+          <span>Job<span class="accent">Guard</span></span>
+        </div>
+        <div class="tools">
+          <div class="language-wrap">
+            <button type="button" id="language" aria-controls="languages" aria-expanded="false">
+              <i data-icon="globe"></i>
+              <span id="current-language"></span>
+              <i data-icon="down"></i>
+            </button>
+            <div id="languages" class="popup" hidden>
+              <div class="search">
+                <i data-icon="search"></i>
+                <input id="search" type="search" autocomplete="off" spellcheck="false" dir="auto">
+              </div>
+              <div id="options"></div>
+              <p id="no-languages" data-copy="noLanguages" hidden></p>
+            </div>
+          </div>
+          <span class="divider"></span>
+          <button type="button" class="icon-btn" id="theme"><i data-icon="sun"></i></button>
+          <button type="button" class="icon-btn" id="help"><i data-icon="help"></i></button>
+        </div>
+      </div>
+    </header>
+    <main>
+      <section class="intro">
+        <p class="badge"><i data-icon="check"></i><span data-copy="badge"></span></p>
+        <h1><span id="headline"></span><span class="accent" id="emphasis"></span></h1>
+      </section>
+      <div class="workspace">
+        <section class="card ad-card" aria-labelledby="ad-label">
+          <header class="card-header">
+            <i data-icon="briefcase"></i>
+            <h2 id="ad-label" data-copy="ad"></h2>
+            <div class="ad-tools">
+              <button type="button" id="paste" class="outlined">
+                <i data-icon="paste"></i><span data-copy="paste"></span>
+              </button>
+              <button type="button" id="clear" class="icon-btn"><i data-icon="trash"></i></button>
+            </div>
+          </header>
+          <div class="ad-body">
+            <div id="editor">
+              <textarea id="text" aria-labelledby="ad-label" dir="auto" autocomplete="off"
+                spellcheck="false" autocapitalize="off" autocorrect="off"></textarea>
+              <div class="optional-fields">
+                <label class="field"><i data-icon="company"></i><input id="company" dir="auto" type="text"
+                  autocomplete="off" autocorrect="off" spellcheck="false"></label>
+                <label class="field"><i data-icon="link"></i><input id="url" type="text"
+                  dir="ltr" autocomplete="off" autocorrect="off" spellcheck="false"></label>
+              </div>
+            </div>
+            <div id="review" tabindex="0" role="button" aria-controls="editor" hidden></div>
+            <button type="button" id="edit" class="icon-btn" hidden><i data-icon="edit"></i></button>
+            <div id="feedback" role="status" hidden></div>
+          </div>
+          <footer class="card-footer ad-actions">
+            <div class="example-wrap">
+              <button type="button" id="examples" aria-expanded="false" aria-controls="example-menu">
+                <i data-icon="bulb"></i><span data-copy="examples"></span>
+              </button>
+              <div id="example-menu" class="popup" hidden></div>
+            </div>
+            <button type="button" id="analyze">
+              <i data-icon="scan"></i><span data-copy="analyze"></span>
+            </button>
+          </footer>
+        </section>
+
+        <section class="card results-card" aria-labelledby="results-label">
+          <header class="card-header">
+            <i data-icon="shield"></i><h2 id="results-label" data-copy="results"></h2>
+          </header>
+          <div id="empty" class="empty">
+            <div class="illustration" aria-hidden="true">
+              <i data-icon="scanFrame"></i><i data-icon="shield"></i>
+            </div>
+            <h3 data-copy="emptyTitle"></h3>
+            <p data-copy="emptyHint"></p>
+          </div>
+          <div id="report" hidden>
+            <div id="summary" role="status" aria-atomic="true">
+              <div id="risk-icon"></div>
+              <div>
+                <h3 id="risk"></h3>
+                <p id="count"></p>
+              </div>
+            </div>
+            <div id="warnings"></div>
+            <div class="advice"><i data-icon="info"></i><p id="advice"></p></div>
+          </div>
+          <footer class="card-footer">
+            <button type="button" id="paid">
+              <span data-copy="paid"></span><i data-icon="arrow"></i>
+            </button>
+          </footer>
+        </section>
+      </div>
+      <p class="privacy"><i data-icon="lock"></i><span data-copy="privacy"></span></p>
+    </main>
+    <dialog aria-labelledby="modal-heading" id="modal">
+      <div class="modal-inner">
+        <header><h2 id="modal-heading"></h2><button class="icon-btn" id="close" type="button"><i data-icon="close"></i></button></header>
+        <div id="modal-body"></div>
+      </div>
+    </dialog>
+  </body>
+</html>
