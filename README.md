@@ -2,6 +2,7 @@
   <img src="public/duck.png" width="92" alt="">
   <h1>JobGuard</h1>
   <p><strong>Is this job real?</strong> Check job ads and recruiter messages for signs of a scam.</p>
+  <p><a href="https://shrek696.github.io/JobGuard/"><strong>Open JobGuard in your browser →</strong></a></p>
   <p>Free · No account · 20 languages · Desktop browsers</p>
 </div>
 
@@ -70,7 +71,7 @@ npm run build
 npm run preview
 ```
 
-The build includes the TypeScript check, also available as `npm run check`. The output is a static `dist/` directory with relative asset paths for GitHub Pages. Publish only its contents to a static host.
+The build includes the TypeScript check, also available as `npm run check`. GitHub Pages serves the root of the `gh-pages` branch. To update the live site, publish the contents of `dist/` and an empty `.nojekyll` file to that branch after testing.
 
 The desktop integration check uses Playwright CLI. With the production preview running and Microsoft Edge installed, open a second terminal and run
 
