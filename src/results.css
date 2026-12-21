@@ -1,0 +1,194 @@
+.empty {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 1.1rem;
+  padding: 1rem 5rem 2rem;
+  text-align: center;
+}
+.illustration {
+  display: grid;
+  place-items: center;
+  width: 18rem;
+  height: 15rem;
+  margin-bottom: 1.4rem;
+  color: var(--cyan);
+  background: radial-gradient(ellipse, #17edfd13, transparent 70%);
+}
+.illustration svg { grid-area: 1 / 1 }
+.illustration [data-icon="scanFrame"] { width: 14.6rem; height: 14.6rem; stroke-width: .8; opacity: .43 }
+.illustration [data-icon="shield"] { width: 8.6rem; height: 8.6rem; stroke-width: 1.55 }
+.empty h3 { font-size: 3.65rem; letter-spacing: -.08rem }
+.empty p { color: var(--muted); font-size: 2.7rem; max-width: 53rem; text-wrap: balance }
+
+#report {
+  display: flex;
+  flex-direction: column;
+  padding: 1rem 2.25rem 1.15rem;
+  gap: 1rem;
+  min-height: 0;
+  min-width: 0;
+  overflow: auto;
+  --risk: var(--soft);
+  animation: rise .24s both;
+}
+#report[data-risk="high"] { --risk: var(--danger) }
+#report[data-risk="suspicious"] { --risk: var(--caution) }
+#report[data-risk="insufficient"] { --risk: var(--muted) }
+#summary {
+  color: var(--risk);
+  display: flex;
+  align-items: center;
+  gap: 2.1rem;
+  margin-inline: 1.1rem;
+  flex: none;
+  min-height: 9.95rem;
+}
+#risk-icon {
+  display: grid;
+  place-items: center;
+  flex: 0 0 13.6rem;
+  height: 9.9rem;
+  border-radius: 1.85rem;
+  background: color-mix(in srgb, var(--risk) 13%, transparent);
+  border: .14rem solid color-mix(in srgb, var(--risk) 62%, transparent);
+}
+#risk-icon svg { width: 7.9rem; height: 7.9rem; stroke-width: 1.9 }
+:root[data-theme="dark"] #report[data-risk="high"] #risk-icon {
+  background: radial-gradient(ellipse, #3c1518, #622323);
+  box-shadow: inset 0 0 2rem #ef77770c;
+}
+#risk { font-size: 4.1rem; line-height: 1.15; letter-spacing: -.065rem; overflow-wrap: anywhere }
+#count { color: var(--soft); font-size: 3rem; padding: .2rem .4rem 0 }
+#report:is([data-risk="clear"], [data-risk="insufficient"]) { justify-content: center; gap: 3.2rem }
+#report:is([data-risk="clear"], [data-risk="insufficient"]) #summary {
+  flex-direction: column;
+  text-align: center;
+  gap: 2rem;
+}
+#report:is([data-risk="clear"], [data-risk="insufficient"]) #risk-icon {
+  background: none;
+  border: none;
+  flex-basis: auto;
+}
+#report:is([data-risk="clear"], [data-risk="insufficient"]) #risk-icon svg { width: 10rem; height: 10rem }
+
+#warnings {
+  flex: 1;
+  min-height: 10rem;
+  overflow-y: auto;
+  margin-inline: 1rem;
+  border-block: .13rem solid var(--line);
+  display: flex;
+  flex-direction: column;
+  scroll-behavior: smooth;
+  overscroll-behavior: contain;
+}
+details { flex: 0 0 auto }
+details + details { border-top: .13rem solid var(--line) }
+summary {
+  min-height: 5.55rem;
+  display: flex;
+  gap: 3.4rem;
+  align-items: center;
+  padding: .45rem .8rem .45rem 1.65rem;
+  cursor: pointer;
+  list-style: none;
+  font-size: 2.95rem;
+  letter-spacing: -.045rem;
+  line-height: 1.22;
+  font-weight: 735;
+}
+summary::-webkit-details-marker { display: none }
+summary:hover { background: var(--hover) }
+summary:focus-visible { outline-offset: -.3rem }
+summary span { flex: 1; overflow-wrap: anywhere }
+summary svg:first-child { width: 5.4rem; height: 4.55rem; color: var(--amber); stroke-width: 2.35 }
+summary :is([data-icon="earnings"], [data-icon="upfront"]) { transform: scale(1.19); stroke-width: 2 }
+summary svg:last-child { width: 3.9rem; height: 3.9rem; stroke-width: 2.8 }
+.explanation { padding: .5rem 2rem 1.8rem 10.45rem; color: var(--soft); font-size: 2.25rem; overflow-wrap: anywhere; animation: rise .18s both }
+.explanation blockquote {
+  margin-top: 1rem;
+  border-inline-start: .32rem solid var(--amber);
+  padding-inline-start: 1.5rem;
+  color: var(--white);
+  font-weight: 620;
+}
+.advice {
+  flex: none;
+  padding: 1rem 3.2rem;
+  border-radius: 1.6rem;
+  min-height: 9.4rem;
+  display: flex;
+  gap: 3.1rem;
+  align-items: center;
+  background: var(--aqua);
+  font-size: 2.8rem;
+  line-height: 1.2;
+  letter-spacing: -.015rem;
+}
+.advice svg { color: var(--cyan); width: 5.9rem; height: 5.9rem; stroke-width: 2.2 }
+
+.popup, dialog {
+  background: var(--panel);
+  border: .14rem solid var(--fine);
+  color: var(--white);
+  border-radius: 1.7rem;
+  box-shadow: var(--shadow);
+  font-size: 2.25rem;
+  padding: 1.35rem;
+  animation: rise .18s both;
+}
+.popup { position: absolute; z-index: 3; width: 39rem }
+.popup button {
+  width: 100%;
+  justify-content: flex-start;
+  text-align: start;
+  min-height: 5.4rem;
+  padding: .8rem 1.3rem;
+  border-radius: .9rem;
+}
+.popup button:focus-visible { outline-offset: -.2rem }
+.popup button:hover, .popup button:focus-visible { background: var(--hover) }
+#languages { inset-inline-end: 0; top: calc(100% + 1.2rem) }
+#options { max-height: min(47rem, 61vh); margin-top: .8rem; overflow-y: auto; overscroll-behavior: contain }
+#options:empty { display: none }
+#options bdi + bdi { color: var(--muted); font-size: 1.85rem }
+#options [aria-current] { color: var(--accent) }
+#options svg { margin-inline-start: auto }
+#no-languages { text-align: center; padding: 1.5rem }
+#example-menu { bottom: calc(100% + 1.5rem); inset-inline-start: -1rem; width: 52rem }
+#example-menu button { gap: 1.8rem; padding-block: 1.4rem }
+#example-menu svg { color: var(--cyan) }
+dialog { width: 69rem; max-width: 92vw; padding: 0; overflow: auto }
+dialog::backdrop { background: #000a; backdrop-filter: blur(.45rem) }
+.modal-inner { padding: 3.6rem }
+.modal-inner header { display: flex; justify-content: space-between; align-items: center; gap: 1.5rem; margin-bottom: 2.4rem }
+.modal-inner h2 { font-size: 3.65rem }
+#close { flex: none }
+#close svg { width: 3.6rem; height: 3.6rem }
+#modal-body { display: grid; gap: 2.2rem; color: var(--soft); line-height: 1.5; font-size: 2.4rem }
+#modal-body strong { color: var(--cyan); font-size: 2rem; font-weight: 650 }
+#modal-body div { display: flex; gap: 2.4rem; border-top: 1px solid var(--fine); padding-top: 2.4rem }
+#modal-body svg { color: var(--cyan); width: 3.8rem; height: 3.8rem }
+
+@keyframes rise {
+  from { opacity: 0; transform: translateY(.6rem) }
+  to { opacity: 1; transform: translateY(0) }
+}
+@keyframes draw {
+  from { transform: scaleX(0) }
+  to { transform: scaleX(1) }
+}
+@keyframes highlight {
+  from { background: transparent }
+  to { background: var(--highlight) }
+}
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation: none !important;
+    transition: none !important;
+    scroll-behavior: auto !important;
+  }
+}

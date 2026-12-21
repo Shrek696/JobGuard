@@ -1,0 +1,13 @@
+node_modules/
+dist/
+coverage/
+output/
+.playwright-cli/
+.tools/
+.env*
+*.log
+.DS_Store
+Thumbs.db
+.idea/
+.vscode/
+*.tsbuildinfo

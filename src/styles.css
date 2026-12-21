@@ -1,0 +1,273 @@
+:root {
+  color-scheme: dark;
+  --bg: #000;
+  --card: #101114;
+  --white: #fafafa;
+  --soft: #d3d4d7;
+  --muted: #a7abb2;
+  --edge: #b6b7b9;
+  --line: #818286;
+  --fine: #505259;
+  --hover: #ffffff0d;
+  --well: #090a0d;
+  --panel: #181a20;
+  --cyan: #17edfd;
+  --aqua: #06353e;
+  --yellow: #fde20e;
+  --accent: var(--yellow);
+  --amber: #ffba09;
+  --highlight: #583801;
+  --danger: #ff6363;
+  --caution: #ffac49;
+  --shadow: 0 1.8rem 6rem #0009;
+  --heading: 'Montserrat Variable', 'Noto Sans Arabic Variable', 'Noto Sans Devanagari Variable', 'Segoe UI', sans-serif;
+  --body: 'DM Sans Variable', 'Noto Sans Arabic Variable', 'Noto Sans Devanagari Variable', 'Montserrat Variable', 'Segoe UI', sans-serif;
+  font: 500 clamp(6.6px, min(.59809vw, 1.0627vh), 13px)/1.3 var(--body);
+  background: var(--bg);
+  color: var(--white);
+  font-synthesis: none;
+  -webkit-font-smoothing: antialiased;
+  text-rendering: optimizeLegibility;
+}
+
+:root[data-theme="light"] {
+  color-scheme: light;
+  --bg: #f5f6f8;
+  --card: #fff;
+  --white: #15161a;
+  --soft: #353a44;
+  --muted: #606570;
+  --edge: #b6bcc5;
+  --line: #c5cad1;
+  --fine: #cdd1d7;
+  --hover: #1317220a;
+  --well: #f8f9fb;
+  --panel: #fff;
+  --cyan: #007885;
+  --aqua: #d4f7fa;
+  --accent: #936c00;
+  --amber: #925b00;
+  --highlight: #ffe294;
+  --danger: #bf2834;
+  --caution: #a74b00;
+  --shadow: 0 1.4rem 5rem #18254024;
+}
+
+* { box-sizing: border-box }
+[hidden] { display: none !important }
+body, h1, h2, h3, p, blockquote { margin: 0 }
+body { min-width: 1080px; font-size: 2.8rem }
+h1, h2, h3, .brand, #analyze, #paid, summary, .ad-title { font-family: var(--heading); font-weight: 755 }
+button, input, textarea { font: inherit; color: inherit; padding: 0; border: 0; background: none }
+button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 1.3rem;
+  cursor: pointer;
+  transition: color .16s, background-color .16s, transform .16s, box-shadow .16s;
+}
+button:active { transform: scale(.976) }
+button:focus-visible, summary:focus-visible, [tabindex]:focus-visible {
+  outline: .28rem solid var(--cyan);
+  outline-offset: .3rem;
+}
+input:focus, textarea:focus { outline: 0 }
+input::placeholder, textarea::placeholder { color: var(--muted); opacity: 1 }
+input, textarea { min-width: 0; caret-color: var(--cyan) }
+svg { flex: 0 0 auto; display: block; width: 1.3em; height: 1.3em; stroke-width: 1.9 }
+::selection { color: #080a0c; background: #7ef6ff }
+* { scrollbar-width: thin; scrollbar-color: var(--fine) transparent }
+.accent { color: var(--accent) }
+.measure { position: absolute; top: 0; left: 0; visibility: hidden; white-space: pre; pointer-events: none }
+.icon-btn { width: 5.2rem; height: 5.2rem; border-radius: 1.2rem }
+.icon-btn:hover, .outlined:hover { background: var(--hover); color: var(--cyan) }
+.icon-btn svg { width: 4.3rem; height: 4.3rem }
+.topbar { border-bottom: .15rem solid var(--edge) }
+.topbar-inner, main { width: 100%; max-width: 167.2rem; margin-inline: auto }
+.topbar-inner {
+  height: 7.5rem;
+  padding-inline: 4.6rem 3.8rem;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+.brand, .tools, .badge, .privacy, .ad-tools { display: flex; align-items: center }
+.brand { font-size: 5.65rem; line-height: 1; letter-spacing: -.26rem; gap: 1.3rem }
+.brand img { width: 8.15rem; height: auto; transition: transform .28s }
+.brand:hover img { transform: rotate(-7deg) }
+.tools { gap: 2.1rem; font-size: 2.8rem }
+.language-wrap, .example-wrap, #emphasis, .ad-body { position: relative }
+#language { font-weight: 450; padding: .8rem 0 }
+#language:hover, #examples:hover, #paid:hover { color: var(--accent) }
+#language [data-icon="globe"] { stroke-width: 1.45; width: 3.45rem }
+#language [data-icon="down"] { width: 3.2rem; stroke-width: 2.8 }
+[data-icon="down"] { transition: transform .2s ease }
+[open] [data-icon="down"], [aria-expanded="true"] [data-icon="down"] { transform: rotate(180deg) }
+.divider { height: 4.6rem; width: .15rem; background: var(--line); margin-inline-start: .5rem }
+#theme svg { stroke-width: 1.45; width: 4.65rem; height: 4.65rem; transition: transform .3s }
+#theme:hover svg { transform: rotate(30deg) }
+
+.intro { height: 18.5rem; text-align: center; padding-top: 2.2rem }
+.badge, .privacy { justify-content: center; gap: 1.5rem; letter-spacing: -.05rem; font-weight: 460 }
+.badge svg { color: var(--accent); width: 4.1rem; height: 4.1rem; stroke-width: 1.8 }
+h1 {
+  font-size: 6.85rem;
+  line-height: 1.12;
+  letter-spacing: -.24rem;
+  margin: .25rem auto 0;
+  white-space: nowrap;
+  width: 94%;
+}
+#emphasis { display: inline-block }
+#headline { white-space: pre }
+#emphasis::after {
+  content: '';
+  position: absolute;
+  height: 2.25rem;
+  width: 89%;
+  bottom: -2.35rem;
+  inset-inline-start: 5.5%;
+  background: center/100% 100% no-repeat url('./underline.svg');
+  animation: draw .5s .08s both ease-out;
+  transform-origin: left center;
+}
+:root[dir="rtl"] #emphasis::after { transform-origin: right center }
+:root[dir="rtl"] :is(h1, h2, h3, p, span, button, summary, #review) { letter-spacing: normal }
+:root[dir="rtl"] [data-icon="arrow"] { transform: scaleX(-1) }
+:root:is([dir="rtl"], [lang="hi"]) h1 { line-height: 1.25; font-size: 6rem }
+:root:is([dir="rtl"], [lang="hi"]) #emphasis::after { bottom: -2.1rem }
+
+.workspace { padding-inline: 3rem; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 2.1rem }
+.card {
+  display: grid;
+  grid-template-rows: 7.7rem minmax(0, 1fr) 8.55rem;
+  height: clamp(57.2rem, 100vh - 36.9rem, 67rem);
+  border: .16rem solid var(--edge);
+  border-radius: 2.1rem;
+  background: var(--card);
+  min-width: 0;
+  transition: background-color .2s, border-color .2s;
+}
+:root[data-theme="light"] .card { box-shadow: 0 .45rem 1.3rem #222b3710 }
+.card-header, .card-footer {
+  display: flex;
+  align-items: center;
+  gap: 2.2rem;
+  padding-inline: 3.2rem;
+  min-width: 0;
+}
+.card-header { border-bottom: .15rem solid var(--line) }
+.ad-card .card-header { padding-inline: 4.15rem 2.2rem }
+.card-header > svg { color: var(--cyan); width: 5.65rem; height: 5.65rem; stroke-width: 1.9 }
+.results-card .card-header > svg { width: 6.05rem; height: 6.05rem }
+h2 { font-size: 4rem; line-height: 1.15; letter-spacing: -.085rem }
+.card-header h2 { min-width: 0; white-space: nowrap; flex: 1 }
+.ad-tools { gap: 2.5rem; max-width: 43%; font-size: 2.75rem; flex-shrink: 0 }
+.ad-tools .icon-btn { flex: none }
+.outlined {
+  height: 5rem;
+  min-width: 0;
+  padding-inline: 1.6rem;
+  gap: 1rem;
+  border: .21rem solid currentColor;
+  border-radius: 1.1rem;
+}
+.outlined svg { width: 3.2rem; height: 3.2rem }
+.outlined span, #examples span, #analyze span { min-width: 0; white-space: nowrap }
+.card-footer { border-top: .15rem solid var(--line) }
+.ad-actions { padding-inline: 3.6rem 1.9rem; justify-content: space-between }
+#examples { font-size: 3rem; gap: 1.65rem; padding-block: .8rem; max-width: 100% }
+.example-wrap { min-width: 0; max-width: 46% }
+#examples svg { width: 4.5rem; height: 4.5rem; stroke-width: 1.8 }
+#analyze {
+  min-width: 33rem;
+  max-width: 53%;
+  padding: 0 2.5rem;
+  height: 6rem;
+  border-radius: 1.4rem;
+  background: var(--yellow);
+  color: #060608;
+  font-size: 3rem;
+  letter-spacing: -.08rem;
+  gap: 1.7rem;
+  white-space: nowrap;
+}
+#analyze svg { width: 4.5rem; height: 4.5rem; stroke-width: 2.2 }
+#analyze:hover { background: #ffeb40; box-shadow: 0 .4rem 1.9rem #ffe30d22; transform: translateY(-.15rem) }
+#analyze:active { transform: translateY(0) scale(.98) }
+#paid { width: 100%; height: 85%; justify-content: space-between; font-size: 3.1rem; letter-spacing: -.055rem }
+#paid svg { width: 5rem; height: 5rem; stroke-width: 2.2 }
+.privacy { height: 9.5rem; font-size: 2.9rem }
+.privacy svg { width: 3.8rem; height: 3.8rem; stroke-width: 2 }
+
+.ad-body { min-width: 0; min-height: 0 }
+#editor { display: flex; flex-direction: column; height: 100%; padding: 2.7rem 3.5rem; gap: 2rem }
+#text {
+  flex: 1;
+  width: 100%;
+  min-height: 0;
+  padding-inline: .5rem;
+  line-height: 1.31;
+  font-size: 2.85rem;
+  resize: none;
+}
+#text::placeholder { font-size: 2.8rem }
+.ad-card:has(#text:focus) { border-color: var(--cyan) }
+.optional-fields { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 1.6rem }
+.field, .search {
+  display: flex;
+  align-items: center;
+  gap: 1.2rem;
+  padding-inline: 1.5rem;
+  border: .15rem solid var(--fine);
+  border-radius: 1rem;
+  background: var(--well);
+  height: 5.7rem;
+  font-size: 2.12rem;
+  color: var(--muted);
+  transition: border-color .18s, color .18s;
+}
+.field:hover, .search:hover { border-color: var(--edge) }
+.field:focus-within, .search:focus-within { border-color: var(--cyan); color: var(--cyan) }
+.field svg { width: 2.5rem; height: 2.5rem }
+input { flex: 1; width: 100%; color: var(--white) }
+#feedback {
+  position: absolute;
+  inset-inline-start: 3.5rem;
+  bottom: 9.5rem;
+  max-width: 90%;
+  border-radius: 1rem;
+  background: var(--panel);
+  border: 1px solid var(--amber);
+  font-size: 2rem;
+  padding: 1rem 2rem;
+}
+#review {
+  height: 100%;
+  overflow: auto;
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+  cursor: text;
+  padding: 1.8rem 5.3rem 2.5rem 4.6rem;
+  font-size: 3.4rem;
+  letter-spacing: .01rem;
+  line-height: 1.2;
+}
+#review.long { font-size: 2.65rem; line-height: 1.42 }
+.ad-title { display: block; font-size: 4.12rem; line-height: 1.21; margin-bottom: 1.7rem }
+.paragraph-break { display: block; white-space: normal; font-size: 0; height: 2.15rem }
+.review-field { display: flex; align-items: baseline; gap: 1.5rem; margin-top: 1.5rem; font-size: 2.3rem }
+.review-field strong { color: var(--muted); flex: none }
+#edit { position: absolute; inset-inline-end: .8rem; top: .8rem; color: var(--muted); height: 3.7rem; width: 3.7rem }
+#edit svg { width: 2.5rem; height: 2.5rem }
+mark {
+  color: var(--white);
+  background: var(--highlight);
+  font: 710 1em/1 var(--heading);
+  padding-inline: .22em;
+  border-radius: .32em;
+  box-decoration-break: clone;
+  -webkit-box-decoration-break: clone;
+  animation: highlight .4s both;
+}
